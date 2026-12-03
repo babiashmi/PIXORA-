@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | Secure Access</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<main class="container">
+
+    <!-- BRAND PANEL -->
+    <section class="brand-panel">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            NEXORA<span>.</span>
+        </div>
+
+        <div class="brand-content">
+            <span class="eyebrow">YOUR DIGITAL SPACE</span>
+
+            <h1>Access your world.<br>
+                <span>Securely.</span>
+            </h1>
+
+            <p>
+                A smarter way to access your digital workspace.
+                Simple, secure and designed around you.
+            </p>
+
+            <div class="features">
+                <div>✦ &nbsp; Intelligent access experience</div>
+                <div>◈ &nbsp; Personalized account management</div>
+                <div>↗ &nbsp; Seamless digital experience</div>
+            </div>
+        </div>
+
+        <div class="brand-footer">
+            <span>© 2026 NEXORA</span>
+            <span>DESIGNED FOR BETTER ACCESS</span>
+        </div>
+
+    </section>
+
+
+    <!-- APPLICATION PANEL -->
+    <section class="app-panel">
+
+        <div class="mobile-brand brand">
+            <div class="brand-icon">N</div>
+            NEXORA<span>.</span>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="auth-card" id="loginCard">
+
+            <div class="status">
+                <span></span> SECURE LOGIN PORTAL
+            </div>
+
+            <h2>Welcome back.</h2>
+            <p class="description">Enter your details to access your account.</p>
+
+            <form id="loginForm" novalidate>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail"
+                        placeholder="name@example.com"
+                        autocomplete="username">
+                    <small class="error" id="loginEmailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+
+                    <div class="password-box">
+                        <input type="password" id="loginPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password">
+
+                        <button type="button" class="toggle"
+                            data-target="loginPassword">Show</button>
+                    </div>
+
+                    <small class="error" id="loginPasswordError"></small>
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <button type="button" class="text-button"
+                        id="forgotBtn">Forgot password?</button>
+                </div>
+
+                <button class="primary-btn" type="submit">
+                    Sign In <span>→</span>
+                </button>
+
+                <p class="message" id="loginMessage"></p>
+
+            </form>
+
+            <div class="separator">SECURE ACCESS EXPERIENCE</div>
+
+            <p class="switch-text">
+                New to Nexora?
+                <button class="text-button" id="showRegister">
+                    Create account
+                </button>
+            </p>
+
+        </div>
+
+
+        <!-- REGISTER -->
+        <div class="auth-card hidden" id="registerCard">
+
+            <div class="status">
+                <span></span> CREATE YOUR ACCOUNT
+            </div>
+
+            <h2>Join Nexora.</h2>
+            <p class="description">Create your personal account today.</p>
+
+            <form id="registerForm" novalidate>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName"
+                        placeholder="Enter your full name">
+                    <small class="error" id="regNameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail"
+                        placeholder="name@example.com"
+                        autocomplete="username">
+                    <small class="error" id="regEmailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Create Password</label>
+
+                    <div class="password-box">
+                        <input type="password" id="regPassword"
+                            placeholder="Create a strong password"
+                            autocomplete="new-password">
+
+                        <button type="button" class="toggle"
+                            data-target="regPassword">Show</button>
+                    </div>
+
+                    <div class="strength-bars">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+
+                    <div class="strength-info">
+                        <span>Password strength</span>
+                        <strong id="strengthText">Not entered</strong>
+                    </div>
+
+                    <small class="error" id="regPasswordError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+
+                    <div class="password-box">
+                        <input type="password" id="confirmPassword"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password">
+
+                        <button type="button" class="toggle"
+                            data-target="confirmPassword">Show</button>
+                    </div>
+
+                    <small class="error" id="confirmError"></small>
+                </div>
+
+                <button class="primary-btn" type="submit">
+                    Create Account <span>→</span>
+                </button>
+
+                <p class="message" id="registerMessage"></p>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <button class="text-button" id="showLogin">Sign In</button>
+            </p>
+
+        </div>
+
+
+        <!-- FORGOT PASSWORD -->
+        <div class="auth-card hidden" id="forgotCard">
+
+            <div class="status">
+                <span></span> ACCOUNT RECOVERY
+            </div>
+
+            <h2>Reset password.</h2>
+            <p class="description">
+                Enter your registered email and create a new password.
+            </p>
+
+            <form id="resetForm" novalidate>
+
+                <div class="form-group">
+                    <label>Registered Email</label>
+                    <input type="email" id="resetEmail"
+                        placeholder="name@example.com">
+                    <small class="error" id="resetEmailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>New Password</label>
+
+                    <div class="password-box">
+                        <input type="password" id="newPassword"
+                            placeholder="Enter new password">
+                        <button type="button" class="toggle"
+                            data-target="newPassword">Show</button>
+                    </div>
+
+                    <small class="error" id="newPasswordError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+
+                    <div class="password-box">
+                        <input type="password" id="resetConfirm"
+                            placeholder="Confirm new password">
+                        <button type="button" class="toggle"
+                            data-target="resetConfirm">Show</button>
+                    </div>
+
+                    <small class="error" id="resetConfirmError"></small>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Reset Password <span>→</span>
+                </button>
+
+                <p class="message" id="resetMessage"></p>
+
+            </form>
+
+            <p class="switch-text">
+                Remember your password?
+                <button class="text-button" id="backLogin">Sign In</button>
+            </p>
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+        <div class="dashboard hidden" id="dashboard">
+
+            <div class="dashboard-top">
+                <div class="brand">
+                    <div class="brand-icon">N</div>
+                    NEXORA<span>.</span>
+                </div>
+
+                <span class="active-status">● ACTIVE</span>
+            </div>
+
+            <div class="welcome-icon">✦</div>
+
+            <span class="eyebrow">AUTHENTICATION SUCCESSFUL</span>
+
+            <h2>You're in,<br>
+                <span id="dashboardName">User</span>.
+            </h2>
+
+            <p class="description">
+                Welcome to your personal digital workspace.
+            </p>
+
+            <div class="account-details">
+                <small>ACCOUNT NAME</small>
+                <strong id="displayName"></strong>
+
+                <hr>
+
+                <small>EMAIL ADDRESS</small>
+                <strong id="displayEmail"></strong>
+
+                <hr>
+
+                <small>SESSION STATUS</small>
+                <strong class="verified">Verified & Active</strong>
+            </div>
+
+            <button class="primary-btn" id="logoutBtn">
+                Sign Out <span>↗</span>
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
